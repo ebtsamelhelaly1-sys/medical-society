@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Society</title>
+<style>
+:root{--blue:#1769d2;--navy:#12345b;--pale:#edf5ff;--ink:#172b45;--muted:#718096;--line:#e4ebf3;--bg:#f6f9fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 35px #18395b12;padding-bottom:78px}
+header{padding:22px 20px 16px;background:linear-gradient(135deg,#0d4da3,#2585ed);color:white;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:19px;font-weight:800;letter-spacing:.2px}.brand span{display:block;font-size:11px;font-weight:400;opacity:.85;margin-top:3px}
+.avatar{width:39px;height:39px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-size:20px;border:1px solid #ffffff66}
+h1{font-size:23px;margin:22px 0 6px}header p{font-size:13px;margin:0;opacity:.9}
+.search{margin-top:18px;background:#ffffff20;border:1px solid #ffffff40;border-radius:13px;padding:12px 14px;color:#fff;font-size:13px}
+main{padding:18px 16px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 13px}.section-head h2{font-size:17px;margin:0}.link{color:var(--blue);font-size:12px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:16px}.tab{border:1px solid var(--line);border-radius:20px;padding:8px 13px;background:white;color:#52657d;font-size:12px;white-space:nowrap}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.room{border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:12px;background:white;box-shadow:0 5px 16px #163b6408}
+.roomtop{display:flex;align-items:center;gap:11px}.roomicon{width:47px;height:47px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:23px}.roomtitle{font-weight:700;font-size:14px}.sub{font-size:11px;color:var(--muted);margin-top:5px}.live{margin-right:auto;background:#e8f8ef;color:#16834a;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:bold}
+.roomfoot{display:flex;align-items:center;justify-content:space-between;margin-top:13px}.people{font-size:11px;color:var(--muted)}button{border:0;cursor:pointer;font-family:inherit}.join{background:var(--blue);color:white;border-radius:10px;padding:9px 16px;font-weight:bold;font-size:12px}.create{width:100%;padding:14px;border-radius:13px;background:#eaf3ff;color:var(--blue);font-size:14px;font-weight:bold;border:1px dashed #91b9ed;margin:3px 0 20px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 10px;border:1px dashed var(--line);border-radius:15px;margin-bottom:12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 23px}.quick div{background:#f4f8fe;border-radius:13px;text-align:center;padding:13px 5px;font-size:11px;color:#52657d}.quick b{display:block;font-size:21px;margin-bottom:6px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:68px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}.nav button{background:none;color:#8090a4;font-size:10px;display:grid;gap:4px;justify-items:center}.nav button strong{font-size:20px}.nav button.selected{color:var(--blue)}
+.overlay{display:none;position:fixed;inset:0;background:#071a31a8;z-index:10;align-items:end;justify-content:center}.sheet{background:white;border-radius:23px 23px 0 0;width:min(480px,100%);padding:22px;max-height:88vh;overflow:auto}.sheet h2{margin:0 0 7px;font-size:19px}.close{float:left;background:#f0f4f8;border-radius:50%;width:32px;height:32px;font-size:18px}
+.field{margin:13px 0}.field label{display:block;font-size:12px;margin-bottom:7px;color:#50627a}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:13px;background:white}.primary{width:100%;padding:13px;border-radius:12px;background:var(--blue);color:white;font-weight:bold;margin-top:8px}.primary:disabled{opacity:.6}
+.stage{background:linear-gradient(160deg,#103c75,#1769d2);color:white;border-radius:20px;padding:20px;text-align:center;margin:15px 0}.stage h3{margin:5px}.stage p{font-size:12px;opacity:.8}.speakers{display:flex;justify-content:center;gap:18px;margin:20px 0}.person{width:62px}.person .face{width:52px;height:52px;margin:auto;border-radius:50%;background:#ffffff2b;display:grid;place-items:center;font-size:25px;border:2px solid #ffffff70}.person small{display:block;margin-top:6px;font-size:10px}.controls{display:flex;justify-content:center;gap:12px;margin:18px 0}.control{width:49px;height:49px;border-radius:50%;background:#eaf2fc;color:var(--blue);font-size:20px}.control.end{background:#e94b60;color:white}.notice{font-size:11px;color:var(--muted);line-height:1.7;background:#f5f8fc;padding:11px;border-radius:10px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#17375e;color:white;padding:10px 15px;border-radius:20px;font-size:12px;display:none;z-index:40;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#authModal{z-index:30;background:linear-gradient(160deg,#0d4da3,#2585ed);align-items:center}
+#authModal .sheet{border-radius:23px;width:min(420px,92%)}
+.switch{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}.switch a{color:var(--blue);cursor:pointer;font-weight:bold}
+.err{color:#c0392b;font-size:12px;margin-top:8px;min-height:16px}
+.logout{width:100%;padding:13px;border-radius:12px;background:#fdecee;color:#c0392b;font-weight:bold;margin-top:14px}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:22px;overflow:hidden}.nav{bottom:20px;border-radius:0 0 22px 22px}}
+</style></head>
+<body><div class="app">
+<header><div class="top"><div class="brand">🩺 Medical Society<span>Connect • Learn • Grow</span></div><div class="avatar">👩‍⚕️</div></div><h1 id="greet">أهلاً بيك في مجتمعك الطبي</h1><p>اتعلم، اتناقش، واتعرف على طلاب طب من كل مكان.</p><div class="search">⌕　ابحث عن غرفة أو مادة أو جامعة</div></header>
+<main>
+<div class="section-head"><h2>🎙️ الغرف الصوتية</h2><span class="link">عرض الكل</span></div>
+<div class="tabs"><button class="tab active" data-f="all">الكل</button><button class="tab" data-f="study">مذاكرة</button><button class="tab" data-f="language">Medical English</button><button class="tab" data-f="chat">دردشة عامة</button></div>
+<div id="rooms"><div class="empty">جارٍ تحميل الغرف…</div></div>
+<button class="create" id="btnCreate">＋ إنشاء غرفة جديدة</button>
+<div class="section-head"><h2>مساحتك الدراسية</h2><span class="link">اكتشف</span></div>
+<div class="quick"><div><b>📚</b>مجموعات مذاكرة</div><div><b>👥</b>زملاء جدد</div><div><b>💬</b>المحادثات</div></div>
+<div class="notice">🔒 حافظ على خصوصيتك: لا تشارك بياناتك الشخصية داخل الغرف. استخدم الإبلاغ أو مغادرة الغرفة إذا واجهت سلوكًا غير مناسب.</div>
+</main>
+<nav class="nav"><button class="selected"><strong>⌂</strong>الرئيسية</button><button id="navDiscover"><strong>⌕</strong>اكتشف</button><button id="navMsgs"><strong>▤</strong>الرسائل</button><button id="navProfile"><strong>♙</strong>حسابي</button></nav>
+</div>
+
+<!-- تسجيل الدخول -->
+<div class="overlay" id="authModal"><div class="sheet">
+<h2 id="authTitle">تسجيل الدخول</h2><p class="sub">ادخل بحسابك عشان تشوف الغرف وتشارك.</p>
+<div class="field" id="nameField" style="display:none"><label>الاسم</label><input id="authName" placeholder="مثلاً: ابتسام"></div>
+<div class="field"><label>البريد الإلكتروني</label><input id="authEmail" type="email" dir="ltr" placeholder="name@email.com"></div>
+<div class="field"><label>كلمة المرور (6 حروف على الأقل)</label><input id="authPass" type="password" dir="ltr"></div>
+<div class="err" id="authErr"></div>
+<button class="primary" id="authBtn">دخول</button>
+<div class="switch" id="authSwitch">معندكش حساب؟ <a id="authToggle">أنشئ حساب جديد</a></div>
+</div></div>
+
+<!-- إنشاء غرفة -->
+<div class="overlay" id="createModal"><div class="sheet"><button class="close" data-close="createModal">×</button><h2>إنشاء غرفة</h2><p class="sub">ابدأ جلسة نقاش أو مذاكرة مع مجتمعك.</p><div class="field"><label>اسم الغرفة</label><input id="roomName" maxlength="60" placeholder="مثلاً: مراجعة الفسيولوجي"></div><div class="field"><label>موضوع الغرفة</label><select id="roomType"><option value="study">مذاكرة</option><option value="language">Medical English</option><option value="chat">دردشة عامة</option></select></div><button class="primary" id="btnSaveRoom">إنشاء الغرفة</button></div></div>
+
+<!-- داخل الغرفة -->
+<div class="overlay" id="roomModal"><div class="sheet"><button class="close" data-close="roomModal">×</button><h2 id="roomHeading">الغرفة</h2><div class="stage"><div style="font-size:12px">● ROOM</div><h3 id="stageTitle"></h3><p>أنت الآن في وضع المعاينة</p><div class="speakers"><div class="person"><div class="face">👩‍⚕️</div><small id="stageOwner"></small></div><div class="person"><div class="face">🙋</div><small>أنت</small></div></div></div><div class="controls"><button class="control" id="cMic">🎙️</button><button class="control" id="cHand">✋</button><button class="control" id="cPeople">👥</button><button class="control end" data-close="roomModal">☎</button></div><div class="notice">الصوت المباشر لسه مش متوصّل. الغرف والحسابات حقيقية، لكن الميكروفون هيتضاف في مرحلة تانية بخدمة صوت.</div></div></div>
+
+<!-- حسابي -->
+<div class="overlay" id="profileModal"><div class="sheet"><button class="close" data-close="profileModal">×</button><h2>حسابي</h2><p class="sub" id="profName"></p><p class="sub" id="profEmail" dir="ltr" style="text-align:right"></p><button class="logout" id="btnLogout">تسجيل الخروج</button></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHw6AwReyi-qzf7gI6jUKxgsTIM2hBx8A",
+  authDomain: "medical-society-b8547.firebaseapp.com",
+  projectId: "medical-society-b8547",
+  storageBucket: "medical-society-b8547.firebasestorage.app",
+  messagingSenderId: "918190604009",
+  appId: "1:918190604009:web:546cea76c05b89c9617a78",
+  measurementId: "G-8LS0PVHMYG"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const icons = {study:'🫀', language:'🌍', chat:'☕'};
+const labels = {study:'مذاكرة', language:'Medical English', chat:'دردشة عامة'};
+let rooms = [], filter = 'all', unsub = null, signUpMode = false, toastTimer;
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600)}
+const openM = id => $(id).style.display='flex';
+const closeM = id => $(id).style.display='none';
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeM(b.dataset.close));
+
+/* ---------- تسجيل الدخول ---------- */
+function setMode(signUp){
+  signUpMode = signUp;
+  $('authTitle').textContent = signUp ? 'إنشاء حساب' : 'تسجيل الدخول';
+  $('authBtn').textContent = signUp ? 'إنشاء الحساب' : 'دخول';
+  $('nameField').style.display = signUp ? 'block' : 'none';
+  $('authSwitch').innerHTML = signUp
+    ? 'عندك حساب؟ <a id="authToggle">سجّل دخول</a>'
+    : 'معندكش حساب؟ <a id="authToggle">أنشئ حساب جديد</a>';
+  $('authToggle').onclick = () => setMode(!signUpMode);
+  $('authErr').textContent = '';
+}
+setMode(false);
+
+function arabicError(code){
+  const m = {
+    'auth/invalid-email':'البريد الإلكتروني غير صحيح',
+    'auth/missing-password':'اكتب كلمة المرور',
+    'auth/weak-password':'كلمة المرور ضعيفة (6 حروف على الأقل)',
+    'auth/email-already-in-use':'البريد ده مستخدم قبل كده',
+    'auth/invalid-credential':'البريد أو كلمة المرور غلط',
+    'auth/user-not-found':'مفيش حساب بالبريد ده',
+    'auth/wrong-password':'كلمة المرور غلط',
+    'auth/too-many-requests':'محاولات كتير، جرّب بعد شوية',
+    'auth/network-request-failed':'مفيش اتصال بالإنترنت'
+  };
+  return m[code] || 'حصل خطأ، جرّب تاني';
+}
+
+$('authBtn').onclick = async () => {
+  const email = $('authEmail').value.trim(), pass = $('authPass').value, name = $('authName').value.trim();
+  $('authErr').textContent = '';
+  if(signUpMode && !name){ $('authErr').textContent = 'اكتب اسمك'; return; }
+  $('authBtn').disabled = true;
+  try{
+    if(signUpMode){
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cred.user, {displayName: name});
+      $('greet').textContent = 'أهلاً يا ' + name + ' 👋';
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  }catch(e){ $('authErr').textContent = arabicError(e.code); }
+  $('authBtn').disabled = false;
+};
+
+$('btnLogout').onclick = () => { closeM('profileModal'); signOut(auth); };
+
+onAuthStateChanged(auth, user => {
+  if(user){
+    closeM('authModal');
+    const n = user.displayName || 'زميلنا';
+    $('greet').textContent = 'أهلاً يا ' + n + ' 👋';
+    $('profName').textContent = n;
+    $('profEmail').textContent = user.email;
+    startRooms();
+  } else {
+    if(unsub){ unsub(); unsub = null; }
+    rooms = []; renderRooms();
+    $('greet').textContent = 'أهلاً بيك في مجتمعك الطبي';
+    $('authPass').value = '';
+    openM('authModal');
+  }
+});
+
+/* ---------- الغرف ---------- */
+function startRooms(){
+  if(unsub) unsub();
+  const q = query(collection(db,'rooms'), orderBy('createdAt','desc'), limit(50));
+  unsub = onSnapshot(q, snap => {
+    rooms = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderRooms();
+  }, err => {
+    console.error(err);
+    $('rooms').innerHTML = '<div class="empty">مقدرناش نحمّل الغرف. اتأكد من القواعد (Rules) في Firebase.</div>';
+  });
+}
+
+function renderRooms(){
+  const box = $('rooms'); box.innerHTML = '';
+  const list = rooms.filter(r => filter==='all' || r.type===filter);
+  if(!list.length){
+    const d = document.createElement('div'); d.className='empty';
+    d.textContent = 'مفيش غرف لسه. كوني أول واحدة تعمل غرفة! 🎙️';
+    box.appendChild(d); return;
+  }
+  list.forEach(r => {
+    const el = document.createElement('div'); el.className='room';
+    el.innerHTML = '<div class="roomtop"><div class="roomicon"></div><div><div class="roomtitle"></div><div class="sub"></div></div><span class="live">● LIVE</span></div><div class="roomfoot"><span class="people"></span><button class="join">دخول الغرفة</button></div>';
+    el.querySelector('.roomicon').textContent = icons[r.type] || '🎙️';
+    el.querySelector('.roomtitle').textContent = r.name || '';
+    el.querySelector('.sub').textContent = (labels[r.type]||'') + ' • أنشأها ' + (r.createdByName || 'عضو');
+    el.querySelector('.people').textContent = '👤 ' + (r.createdByName || 'عضو');
+    el.querySelector('.join').onclick = () => joinRoom(r);
+    box.appendChild(el);
+  });
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); filter = b.dataset.f; renderRooms();
+});
+
+function joinRoom(r){
+  $('stageTitle').textContent = r.name || '';
+  $('stageOwner').textContent = (r.createdByName || 'عضو') + ' • مشرف';
+  $('roomHeading').textContent = '🎙️ انضممت إلى';
+  openM('roomModal');
+}
+
+$('btnCreate').onclick = () => openM('createModal');
+$('btnSaveRoom').onclick = async () => {
+  const name = $('roomName').value.trim();
+  if(!name){ toast('اكتب اسم الغرفة أولاً'); return; }
+  const u = auth.currentUser; if(!u){ toast('سجّل دخول الأول'); return; }
+  $('btnSaveRoom').disabled = true;
+  try{
+    await addDoc(collection(db,'rooms'), {
+      name, type: $('roomType').value,
+      createdBy: u.uid, createdByName: u.displayName || 'عضو',
+      createdAt: serverTimestamp()
+    });
+    $('roomName').value=''; closeM('createModal'); toast('تم إنشاء الغرفة ✅');
+  }catch(e){ console.error(e); toast('معرفناش نحفظ الغرفة، راجع القواعد'); }
+  $('btnSaveRoom').disabled = false;
+};
+
+/* ---------- باقي الأزرار ---------- */
+$('navDiscover').onclick = () => toast('قسم الاكتشاف — قريبًا');
+$('navMsgs').onclick = () => toast('المحادثات — قريبًا');
+$('navProfile').onclick = () => openM('profileModal');
+$('cMic').onclick = () => toast('الميكروفون لسه مش متوصّل');
+$('cHand').onclick = () => toast('طلب التحدث — قريبًا');
+$('cPeople').onclick = () => toast('قائمة المشاركين — قريبًا');
+</script>
+</body></html>
